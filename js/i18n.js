@@ -31,7 +31,10 @@
       outOfStock: "Rupture de stock",
       taxNote: "TVA incluse – Livraison Gratuite en Suisse",
       taxNoteYp02: "TVA incluse – Livraison incluse partout en Suisse",
+      pickupTitleYp02: "Option retrait sur place",
       pickupNoteYp02: "<strong>Retrait sur place</strong> à Meyrin / Genève : <strong>49.00 CHF</strong>",
+      whatsappPickupYp02: "WhatsApp — Retrait à Meyrin (49.00 CHF)",
+      whatsappPickupMsgYp02: "Bonjour, je souhaite retirer sur place à Meyrin / Genève le Booster de Batterie Portable 12V YP02 au tarif de 49.00 CHF.",
       introCompact: "Le Scanner Compact Launch Creader CR300 est un outil de diagnostic OBD2 complet et facile à utiliser. Il lit et efface les voyants moteur (Check Engine), réalise le <strong>test antipollution / pré-contrôle technique</strong> (Smog Check / I/M Readiness), contrôle la tension batterie et affiche les données en direct — pour un bilan rapide sans passer par le garage.",
       productIntro: "Le LAUNCH CR3001 est l'outil de diagnostic OBD2 indispensable, compact et autonome. Il lit et efface les voyants moteur (Check Engine), réalise le <strong>test antipollution / pré-contrôle technique</strong> (Smog Check / I/M Readiness), vérifie la batterie et analyse les paramètres en temps réel — sans passer par le garage.",
       introYp02: "Le Booster de Batterie Portable 12V YP02 est un démarreur de secours haute puissance pour voitures essence et diesel, SUV, motos et utilitaires. Compact, il tient dans la boîte à gants avec son étui de transport rigide inclus. Il fait aussi office de <strong>powerbank USB</strong> et intègre une <strong>lampe LED multi-modes</strong> (éclairage, SOS, stroboscope). Commande en ligne : <strong>54.00 CHF</strong> livraison incluse en Suisse — ou <strong>49.00 CHF</strong> en retrait sur place à Meyrin / Genève.",
@@ -111,7 +114,10 @@
       outOfStock: "Nicht auf Lager",
       taxNote: "MwSt. inkl. – Kostenloser Versand in der Schweiz",
       taxNoteYp02: "MwSt. inkl. – Versand in der ganzen Schweiz inklusive",
+      pickupTitleYp02: "Option Abholung vor Ort",
       pickupNoteYp02: "<strong>Abholung vor Ort</strong> in Meyrin / Genf: <strong>49.00 CHF</strong>",
+      whatsappPickupYp02: "WhatsApp — Abholung in Meyrin (49.00 CHF)",
+      whatsappPickupMsgYp02: "Guten Tag, ich möchte den tragbaren 12V-Batteriebooster YP02 für 49.00 CHF vor Ort in Meyrin / Genf abholen.",
       introCompact: "Der Kompakt-Scanner Launch Creader CR300 ist ein komplettes, einfach zu bedienendes OBD2-Diagnosegerät. Motorkontrollleuchte lesen und löschen, <strong>Abgastest / Vorprüfung</strong> (Smog Check / I/M Readiness), Batteriespannung und Live-Daten — schneller Check ohne Werkstatt.",
       productIntro: "Der LAUNCH CR3001 ist das unverzichtbare, kompakte und autarke OBD2-Diagnosegerät. Motorkontrollleuchte lesen und löschen, <strong>Abgastest / Vorprüfung</strong> (Smog Check / I/M Readiness), Batterie und Echtzeitparameter — ohne Werkstatt.",
       introYp02: "Der tragbare 12V-Batteriebooster YP02 ist ein leistungsstarker Notstarter für Benzin- und Dieselautos, SUVs, Motorräder und Nutzfahrzeuge. Kompakt, passt er mit der mitgelieferten starren Transporttasche in das Handschuhfach. Er dient auch als <strong>USB-Powerbank</strong> und verfügt über eine <strong>LED-Notleuchte</strong> (Licht, SOS, Stroboskop). Online-Bestellung: <strong>54.00 CHF</strong> Versand inklusive in der Schweiz — oder <strong>49.00 CHF</strong> bei Abholung in Meyrin / Genf.",
@@ -191,7 +197,10 @@
       outOfStock: "Esaurito",
       taxNote: "IVA inclusa – Spedizione gratuita in Svizzera",
       taxNoteYp02: "IVA inclusa – Spedizione inclusa in tutta la Svizzera",
+      pickupTitleYp02: "Opzione ritiro sul posto",
       pickupNoteYp02: "<strong>Ritiro sul posto</strong> a Meyrin / Ginevra: <strong>49.00 CHF</strong>",
+      whatsappPickupYp02: "WhatsApp — Ritiro a Meyrin (49.00 CHF)",
+      whatsappPickupMsgYp02: "Buongiorno, vorrei ritirare sul posto a Meyrin / Ginevra il Booster Batteria Portatile 12V YP02 al prezzo di 49.00 CHF.",
       introCompact: "Il Scanner Compatto Launch Creader CR300 è uno strumento diagnostico OBD2 completo e facile da usare. Legge e cancella le spie motore (Check Engine), esegue il <strong>test antipolluzione / pre-controllo tecnico</strong> (Smog Check / I/M Readiness), controlla la batteria e mostra i dati in tempo reale — senza passare dall'officina.",
       productIntro: "Il LAUNCH CR3001 è lo strumento diagnostico OBD2 essenziale, compatto e autonomo. Legge e cancella le spie motore (Check Engine), esegue il <strong>test antipolluzione / pre-controllo tecnico</strong> (Smog Check / I/M Readiness), verifica la batteria e analizza i parametri in tempo reale — senza passare dall'officina.",
       introYp02: "Il Booster Batteria Portatile 12V YP02 è un avviatore di emergenza ad alta potenza per auto a benzina e diesel, SUV, moto e veicoli commerciali. Compatto, entra nel vano portaoggetti con la custodia rigida inclusa. Funziona anche da <strong>powerbank USB</strong> e include una <strong>luce LED multimodale</strong> (illuminazione, SOS, stroboscopio). Ordine online: <strong>54.00 CHF</strong> spedizione inclusa in Svizzera — oppure <strong>49.00 CHF</strong> con ritiro a Meyrin / Ginevra.",
@@ -271,7 +280,10 @@
       outOfStock: "Out of stock",
       taxNote: "VAT included – Free shipping in Switzerland",
       taxNoteYp02: "VAT included – Shipping included across Switzerland",
+      pickupTitleYp02: "On-site pickup option",
       pickupNoteYp02: "<strong>Pickup on site</strong> in Meyrin / Geneva: <strong>49.00 CHF</strong>",
+      whatsappPickupYp02: "WhatsApp — Pickup in Meyrin (49.00 CHF)",
+      whatsappPickupMsgYp02: "Hello, I would like to pick up the Portable 12V Battery Booster YP02 on site in Meyrin / Geneva at 49.00 CHF.",
       introCompact: "The Compact Scanner Launch Creader CR300 is a complete, easy-to-use OBD2 diagnostic tool. Read and clear Check Engine lights, run the <strong>emissions / pre-inspection test</strong> (Smog Check / I/M Readiness), check battery voltage and view Live Data — without visiting the garage.",
       productIntro: "The LAUNCH CR3001 is the essential compact, self-powered OBD2 diagnostic tool. Read and clear Check Engine lights, run the <strong>emissions / pre-inspection test</strong> (Smog Check / I/M Readiness), check the battery and analyze live parameters — without visiting the garage.",
       introYp02: "The Portable 12V Battery Booster YP02 is a high-power emergency jump starter for petrol and diesel cars, SUVs, motorcycles and light commercial vehicles. Compact, it fits in the glove box with its included hard carry case. It also works as a <strong>USB power bank</strong> and includes a <strong>multi-mode LED light</strong> (torch, SOS, strobe). Online order: <strong>54.00 CHF</strong> shipping included in Switzerland — or <strong>49.00 CHF</strong> for pickup in Meyrin / Geneva.",
@@ -339,6 +351,14 @@
     return (dicts[lang] && dicts[lang][key]) || dicts.fr[key] || key;
   }
 
+  function applyWhatsAppLinks(dict) {
+    document.querySelectorAll("[data-whatsapp-pickup]").forEach((el) => {
+      const msgKey = el.getAttribute("data-whatsapp-msg") || "whatsappPickupMsgYp02";
+      const msg = dict[msgKey] || dicts.fr[msgKey] || "";
+      el.href = `https://wa.me/41765723201${msg ? `?text=${encodeURIComponent(msg)}` : ""}`;
+    });
+  }
+
   function apply(lang) {
     const code = dicts[lang] ? lang : "fr";
     localStorage.setItem(LANG_KEY, code);
@@ -349,6 +369,7 @@
       const key = el.getAttribute("data-i18n");
       if (dict[key] != null) el.innerHTML = dict[key];
     });
+    applyWhatsAppLinks(dict);
 
     document.dispatchEvent(new CustomEvent("autodiag:lang-changed", { detail: { lang: code } }));
   }
