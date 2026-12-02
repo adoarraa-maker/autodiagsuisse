@@ -20,6 +20,12 @@ const CATALOG = {
     currency: "chf",
     imagePath: "/Autodiasuisse1.png",
   },
+  "booster-yp02": {
+    name: "Booster de Batterie Portable 12V YP02",
+    unitAmount: 5400,
+    currency: "chf",
+    imagePath: "/images/yp02-1.jpg",
+  },
 };
 
 const LOCALES = new Set(["fr", "de", "it", "en", "auto"]);

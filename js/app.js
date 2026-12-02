@@ -23,6 +23,12 @@ try {
       image: "Autodiasuisse1.png",
     },
     {
+      id: "booster-yp02",
+      name: "Booster de Batterie Portable 12V YP02",
+      price: "54.00",
+      image: "images/yp02-1.jpg",
+    },
+    {
       id: "launch-creader-3001",
       name: "LAUNCH Creader CR3001 (Édition 2026)",
       price: "45.00",
@@ -201,6 +207,7 @@ try {
   function productUrl(id) {
     if (id === "launch-creader-cr300") return "cr300.html";
     if (id === "launch-creader-3001") return "cr3001.html";
+    if (id === "booster-yp02") return "yp02.html";
     return "index.html";
   }
 
@@ -439,7 +446,12 @@ try {
         trigger.setAttribute("aria-current", selected ? "true" : "false");
       });
 
-      const hash = target === "3001" ? "launch-cr3001" : "launch-creader-cr300";
+      const hashMap = {
+        compact: "launch-creader-cr300",
+        "3001": "launch-cr3001",
+        yp02: "booster-yp02",
+      };
+      const hash = hashMap[target] || "launch-creader-cr300";
       if (location.hash.replace(/^#/, "") !== hash) {
         history.replaceState(null, "", `#${hash}`);
       }
@@ -455,6 +467,7 @@ try {
 
     const hash = (location.hash || "").replace(/^#/, "");
     if (hash === "launch-cr3001") showProduct("3001");
+    else if (hash === "booster-yp02") showProduct("yp02");
     else showProduct("compact");
   }
 

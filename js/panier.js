@@ -29,6 +29,12 @@ try {
       image: "Autodiasuisse1.png",
     },
     {
+      id: "booster-yp02",
+      name: "Booster de Batterie Portable 12V YP02",
+      price: 54,
+      image: "images/yp02-1.jpg",
+    },
+    {
       id: "launch-creader-3001",
       name: "LAUNCH Creader CR3001 (Édition 2026)",
       price: 45,
@@ -68,6 +74,7 @@ try {
   function productUrl(id) {
     if (id === "launch-creader-cr300") return "cr300.html";
     if (id === "launch-creader-3001") return "cr3001.html";
+    if (id === "booster-yp02") return "yp02.html";
     return "index.html";
   }
 
