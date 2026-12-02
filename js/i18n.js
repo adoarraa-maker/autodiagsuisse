@@ -355,7 +355,7 @@
     document.querySelectorAll("[data-whatsapp-pickup]").forEach((el) => {
       const msgKey = el.getAttribute("data-whatsapp-msg") || "whatsappPickupMsgYp02";
       const msg = dict[msgKey] || dicts.fr[msgKey] || "";
-      el.href = `https://wa.me/41765723201${msg ? `?text=${encodeURIComponent(msg)}` : ""}`;
+      el.href = `https://wa.me/41765761672${msg ? `?text=${encodeURIComponent(msg)}` : ""}`;
     });
   }
 
