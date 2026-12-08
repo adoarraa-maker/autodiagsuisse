@@ -17,7 +17,9 @@ try {
   "use strict";
 
   /** Payment Links Stripe — uniquement pour les produits au tarif fixe unique. */
-  const STRIPE_PAYMENT_LINKS = {};
+  const STRIPE_PAYMENT_LINKS = {
+    "booster-yp02": "https://buy.stripe.com/14A4gzgBicsU1gu88E2kw05",
+  };
   const UNAVAILABLE_IDS = new Set();
   const PRODUCT_CATALOG = [
     {
