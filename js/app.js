@@ -14,7 +14,7 @@ try {
   const toast = document.getElementById("toast");
   const lightbox = document.getElementById("image-lightbox");
   const lightboxImage = document.getElementById("lightbox-image");
-  const UNAVAILABLE_IDS = new Set(["launch-creader-3001"]);
+  const UNAVAILABLE_IDS = new Set();
   const PRODUCT_CATALOG = [
     {
       id: "launch-creader-cr300",

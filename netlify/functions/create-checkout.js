@@ -26,6 +26,12 @@ const CATALOG = {
     currency: "chf",
     imagePath: "/images/yp02-1.jpg",
   },
+  "launch-creader-3001": {
+    name: "LAUNCH Creader CR3001 (Édition 2026)",
+    unitAmount: 4500,
+    currency: "chf",
+    imagePath: "/images/OBD.png",
+  },
 };
 
 const LOCALES = new Set(["fr", "de", "it", "en", "auto"]);

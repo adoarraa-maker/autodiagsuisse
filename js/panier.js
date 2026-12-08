@@ -21,7 +21,7 @@ try {
     "launch-creader-cr300": "https://buy.stripe.com/fZufZhbgY2Sk2kydsY2kw03",
     "booster-yp02": "https://buy.stripe.com/5kQfZh1Go8cE9N0bkQ2kw04",
   };
-  const UNAVAILABLE_IDS = new Set(["launch-creader-3001"]);
+  const UNAVAILABLE_IDS = new Set();
   const PRODUCT_CATALOG = [
     {
       id: "launch-creader-cr300",
