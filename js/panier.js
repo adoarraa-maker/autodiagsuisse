@@ -7,27 +7,26 @@
  * 3) Après paiement → webhook → e-mail avec adresse à ORDER_NOTIFY_EMAIL
  */
 try {
-  if (localStorage.getItem("ads_purged_v6") !== "1") {
+  if (localStorage.getItem("ads_purged_v7") !== "1") {
     localStorage.clear();
-    localStorage.setItem("ads_purged_v6", "1");
+    localStorage.setItem("ads_purged_v7", "1");
   }
 } catch (e) {}
 
 (function () {
   "use strict";
 
-  /** Payment Links Stripe — utilisés dès qu’un seul produit est dans le panier. */
+  /** Payment Links Stripe — uniquement pour les produits au tarif fixe unique. */
   const STRIPE_PAYMENT_LINKS = {
-    "launch-creader-cr300": "https://buy.stripe.com/fZufZhbgY2Sk2kydsY2kw03",
     "booster-yp02": "https://buy.stripe.com/5kQfZh1Go8cE9N0bkQ2kw04",
   };
   const UNAVAILABLE_IDS = new Set();
   const PRODUCT_CATALOG = [
     {
-      id: "launch-creader-cr300",
-      name: "Scanner Compact Launch Creader CR300",
+      id: "launch-creader-3001",
+      name: "LAUNCH Creader CR3001 (Édition 2026)",
       price: 45,
-      image: "Autodiasuisse1.png",
+      image: "images/OBD.png",
     },
     {
       id: "booster-yp02",
@@ -36,10 +35,10 @@ try {
       image: "images/yp02-1.jpg",
     },
     {
-      id: "launch-creader-3001",
-      name: "LAUNCH Creader CR3001 (Édition 2026)",
-      price: 45,
-      image: "images/OBD.png",
+      id: "launch-creader-cr300",
+      name: "Scanner Compact Launch Creader CR300",
+      price: 39,
+      image: "Autodiasuisse1.png",
     },
   ];
 
@@ -48,6 +47,9 @@ try {
   const listEl = document.getElementById("cart-items");
   const subtotalEl = document.getElementById("cart-subtotal");
   const totalEl = document.getElementById("cart-total");
+  const shippingValueEl = document.querySelector(
+    '.summary-row [data-i18n="shippingValue"]'
+  );
   const checkoutBtn = document.getElementById("checkout-btn");
   const checkoutBtnSticky = document.getElementById("checkout-btn-sticky");
   const stickyCheckoutEl = document.getElementById("cart-sticky-checkout");
@@ -66,17 +68,15 @@ try {
       .replace(/'/g, "&#39;");
   }
 
-  function safeImageSrc(src) {
-    const value = String(src || "").trim();
-    if (/^(?:images\/)?[A-Za-z0-9._%-]+$/i.test(value)) return value;
-    return "images/crp123e-v3-1.png";
-  }
-
   function productUrl(id) {
     if (id === "launch-creader-cr300") return "cr300.html";
     if (id === "launch-creader-3001") return "cr3001.html";
     if (id === "booster-yp02") return "yp02.html";
     return "index.html";
+  }
+
+  function t(key, fallback) {
+    return AutoDiagI18n?.t?.(key) || fallback;
   }
 
   function showToast(message) {
@@ -101,6 +101,99 @@ try {
       btn.setAttribute("aria-busy", loading ? "true" : "false");
       btn.textContent = label;
     });
+  }
+
+  function whatsappSvg() {
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>`;
+  }
+
+  function cr3001FulfillmentHtml(item) {
+    const Cart = window.AutoDiagCart;
+    const mode = item.fulfillment === "pickup" ? "pickup" : "delivery";
+    const deliveryPrice = Cart.formatPrice(Cart.CR3001_PRICES.delivery);
+    const pickupPrice = Cart.formatPrice(Cart.CR3001_PRICES.pickup);
+    const msg =
+      t(
+        "whatsappPickupMsg3001",
+        "Bonjour, je souhaite retirer en main propre à Meyrin (1217 Genève) le LAUNCH Creader CR3001. Merci de me proposer un créneau."
+      );
+    const waHref = `https://wa.me/41765761672?text=${encodeURIComponent(msg)}`;
+
+    return `
+      <div class="cart-fulfillment" data-fulfillment-for="${escapeHtml(item.id)}">
+        <div class="cart-fulfillment-title">${escapeHtml(
+          t("fulfillmentTitle3001", "Mode de remise")
+        )}</div>
+        <label class="cart-fulfillment-option">
+          <input type="radio" name="fulfillment-${escapeHtml(item.id)}" value="delivery"${
+            mode === "delivery" ? " checked" : ""
+          }>
+          <span>${escapeHtml(
+            t(
+              "fulfillmentDelivery3001",
+              "Livraison gratuite en Suisse (45.00 CHF)"
+            )
+          ).replace("45.00 CHF", deliveryPrice)}</span>
+        </label>
+        <label class="cart-fulfillment-option">
+          <input type="radio" name="fulfillment-${escapeHtml(item.id)}" value="pickup"${
+            mode === "pickup" ? " checked" : ""
+          }>
+          <span>${escapeHtml(
+            t(
+              "fulfillmentPickup3001",
+              "Retrait en main propre à Meyrin (40.00 CHF)"
+            )
+          ).replace("40.00 CHF", pickupPrice)}</span>
+        </label>
+        <p class="cart-fulfillment-note">${escapeHtml(
+          t(
+            "pickupSafety3001",
+            "Retrait à Meyrin (1217 Genève) sur rendez-vous — l'adresse exacte vous sera communiquée après commande."
+          )
+        )}</p>
+        <p class="cart-fulfillment-note">${escapeHtml(
+          t(
+            "catalogPickup3001",
+            "Retrait en main propre à Meyrin (1217) : 40.00 CHF (-5.00 CHF)"
+          )
+        )}</p>
+        ${
+          mode === "pickup"
+            ? `<a class="whatsapp-pickup cart-whatsapp-pickup" href="${escapeHtml(
+                waHref
+              )}" target="_blank" rel="noopener noreferrer">${whatsappSvg()}<span>${escapeHtml(
+                t(
+                  "whatsappPickup3001",
+                  "WhatsApp — Prendre rendez-vous (retrait 40.00 CHF)"
+                )
+              )}</span></a>
+               <p class="cart-fulfillment-note">${escapeHtml(
+                 t(
+                   "pickupPhone3001",
+                   "Ou téléphone : +41 76 576 16 72"
+                 )
+               )}</p>`
+            : ""
+        }
+      </div>
+    `;
+  }
+
+  function updateShippingLabel(items) {
+    if (!shippingValueEl) return;
+    const pickupOnly =
+      items.length > 0 &&
+      items.every(
+        (item) =>
+          item.id === "launch-creader-3001" && item.fulfillment === "pickup"
+      );
+    shippingValueEl.textContent = pickupOnly
+      ? t(
+          "shippingPickupValue",
+          "Retrait Meyrin sur rendez-vous"
+        )
+      : t("shippingValue", "Gratuite en Suisse");
   }
 
   function render() {
@@ -128,7 +221,7 @@ try {
       btn.disabled = false;
     });
 
-    const removeLabel = AutoDiagI18n?.t("remove") || "Retirer";
+    const removeLabel = t("remove", "Retirer");
 
     listEl.innerHTML = items
       .map((item) => {
@@ -136,12 +229,15 @@ try {
         const name = escapeHtml(item.name);
         const url = productUrl(item.id);
         const qty = Math.min(99, Math.max(1, Number(item.qty) || 1));
+        const fulfillmentBlock =
+          item.id === Cart.CR3001_ID ? cr3001FulfillmentHtml(item) : "";
         return `
           <li class="cart-item" data-id="${id}">
             <div class="cart-item-product">
               <div class="cart-item-info">
                 <a href="${url}" class="cart-item-name">${name}</a>
                 <span class="cart-item-inline-price">${Cart.formatPrice(item.price)}</span>
+                ${fulfillmentBlock}
               </div>
             </div>
             <div class="cart-item-qty">
@@ -162,6 +258,7 @@ try {
     subtotalEl.textContent = formatted;
     totalEl.textContent = formatted;
     if (stickyTotalEl) stickyTotalEl.textContent = formatted;
+    updateShippingLabel(items);
 
     if (crossSellEl && crossSellItemsEl) {
       const inCart = new Set(items.map((item) => item.id));
@@ -211,6 +308,20 @@ try {
     });
 
     listEl?.addEventListener("change", (e) => {
+      const fulfillmentInput = e.target.closest(
+        '.cart-fulfillment input[type="radio"]'
+      );
+      if (fulfillmentInput) {
+        const row = fulfillmentInput.closest(".cart-item");
+        if (!row) return;
+        AutoDiagCart.setFulfillment(
+          row.getAttribute("data-id"),
+          fulfillmentInput.value
+        );
+        render();
+        return;
+      }
+
       const input = e.target.closest('input[data-action="qty"]');
       const row = e.target.closest(".cart-item");
       if (!input || !row) return;
@@ -246,6 +357,7 @@ try {
 
   function paymentLinkFor(items) {
     if (items.length !== 1) return "";
+    // Pas de Payment Link pour les scanners (prix / modes variables).
     return STRIPE_PAYMENT_LINKS[items[0].id] || "";
   }
 
@@ -310,6 +422,12 @@ try {
           items: items.map((item) => ({
             id: item.id,
             qty: item.qty,
+            fulfillment:
+              item.id === Cart.CR3001_ID
+                ? item.fulfillment === "pickup"
+                  ? "pickup"
+                  : "delivery"
+                : undefined,
           })),
         }),
       });

@@ -428,6 +428,67 @@ button {
   line-height: 1.35;
 }
 
+.catalog-card-note {
+  margin: 0.4rem 0 0;
+  color: var(--success, #22c55e);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.catalog-card-badge.is-order {
+  background: #b45309;
+}
+
+.gallery-badge.is-order {
+  background: #b45309;
+}
+
+.stock.is-order::before {
+  background: #b45309;
+}
+
+.cart-fulfillment {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.cart-fulfillment-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted, #9ca3af);
+}
+
+.cart-fulfillment-option {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--text, #f3f4f6);
+  cursor: pointer;
+}
+
+.cart-fulfillment-option input {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.cart-fulfillment-note {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-muted, #9ca3af);
+}
+
+.cart-whatsapp-pickup {
+  margin-top: 0.25rem;
+}
+
 @media (max-width: 720px) {
   .catalog-grid {
     grid-template-columns: 1fr;

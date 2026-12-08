@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=restock3001">
+  <link rel="stylesheet" href="css/styles.css?v=catalog-v2">
 </head>
 <body>
   <div class="top-banner">
@@ -60,13 +60,14 @@
         <h1 id="catalog-title" class="catalog-title" data-i18n="catalogTitle">Nos produits</h1>
         <p class="catalog-lead" data-i18n="catalogLead">Scanners OBD2 et booster de batterie — livraison gratuite en Suisse.</p>
         <div class="catalog-grid">
-          <a class="catalog-card is-selected" href="#product-detail" data-show-product="compact">
-            <img src="Autodiasuisse1.png" alt="Launch Creader CR300" width="400" height="400" loading="eager" decoding="async">
+          <a class="catalog-card is-selected" href="#product-detail" data-show-product="3001">
+            <img src="images/OBD.png" alt="LAUNCH Creader CR3001 Édition 2026" width="400" height="400" loading="eager" decoding="async">
             <div class="catalog-card-body">
-              <span class="catalog-card-badge" data-i18n="badgeRecommended">Recommandé</span>
-              <h2 data-i18n="titleCompact">Scanner Compact Launch Creader CR300</h2>
-              <p class="catalog-card-price">45.00 CHF</p>
+              <span class="catalog-card-badge" data-i18n="badgeRecommendedStock">Recommandé • En stock</span>
+              <h2 data-i18n="titleShort3001">LAUNCH Creader CR3001 (Édition 2026)</h2>
+              <p class="catalog-card-price">45.00 CHF <s>59.00 CHF</s></p>
               <p class="catalog-card-hook" data-i18n="catalogHookAntipollution">🌿 Test antipollution &amp; pré-contrôle technique</p>
+              <p class="catalog-card-note" data-i18n="catalogPickup3001">Retrait en main propre à Meyrin (1217) : 40.00 CHF (-5.00 CHF)</p>
             </div>
           </a>
           <a class="catalog-card" href="#product-detail" data-show-product="yp02">
@@ -78,12 +79,12 @@
               <p class="catalog-card-hook" data-i18n="catalogHookYp02">⚡ Démarreur de secours &amp; powerbank</p>
             </div>
           </a>
-          <a class="catalog-card" href="#product-detail" data-show-product="3001">
-            <img src="images/OBD.png" alt="LAUNCH Creader CR3001 Édition 2026" width="400" height="400" loading="eager" decoding="async">
+          <a class="catalog-card" href="#product-detail" data-show-product="compact">
+            <img src="Autodiasuisse1.png" alt="Launch Creader CR300" width="400" height="400" loading="eager" decoding="async">
             <div class="catalog-card-body">
-              <span class="catalog-card-badge" data-i18n="badge">Best-seller</span>
-              <h2 data-i18n="titleShort3001">LAUNCH Creader CR3001 (Édition 2026)</h2>
-              <p class="catalog-card-price">45.00 CHF <s>59.00 CHF</s></p>
+              <span class="catalog-card-badge is-order" data-i18n="badgeOnOrder">Sur commande (7-12 jours)</span>
+              <h2 data-i18n="titleCompact">Scanner Compact Launch Creader CR300</h2>
+              <p class="catalog-card-price">39.00 CHF</p>
               <p class="catalog-card-hook" data-i18n="catalogHookAntipollution">🌿 Test antipollution &amp; pré-contrôle technique</p>
             </div>
           </a>
@@ -93,11 +94,11 @@
 
     <div id="product-detail">
     <!-- Fiche produit unique (bascule via les cartes) -->
-    <section class="product is-active" id="launch-creader-cr300" data-product-panel="compact" data-product-card aria-hidden="false">
+    <section class="product" id="launch-creader-cr300" data-product-panel="compact" data-product-card hidden aria-hidden="true">
       <div class="container product-grid">
         <div class="gallery" data-gallery>
           <div class="gallery-main">
-            <span class="gallery-badge" data-i18n="badgeRecommended">Recommandé</span>
+            <span class="gallery-badge is-order" data-i18n="badgeOnOrder">Sur commande (7-12 jours)</span>
             <img
               class="gallery-image"
               data-gallery-main
@@ -143,12 +144,12 @@
           </h2>
 
           <div class="product-meta">
-            <div class="stock" data-i18n="stock">En stock — expédition sous 24h</div>
+            <div class="stock is-order" data-i18n="stockOnOrder">Sur commande — délai 7–12 jours</div>
           </div>
 
           <div class="price-block">
             <div class="price-row">
-              <div class="price">45.00 <span class="price-currency">CHF</span></div>
+              <div class="price">39.00 <span class="price-currency">CHF</span></div>
             </div>
             <div class="price-note" data-i18n="taxNote">TVA incluse – Livraison Gratuite en Suisse</div>
           </div>
@@ -194,7 +195,7 @@
               data-id="launch-creader-cr300"
               data-name="Scanner Compact Launch Creader CR300"
               data-model="CR300 Compact"
-              data-price="45.00"
+              data-price="39.00"
               data-image="Autodiasuisse1.png">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6 6h15l-1.5 9h-12z"/>
@@ -362,11 +363,11 @@
     </section>
 
     <!-- Panneau 3001 (masqué tant que non sélectionné) -->
-    <section class="product" id="launch-cr3001" data-product-panel="3001" data-product-card hidden>
+    <section class="product is-active" id="launch-cr3001" data-product-panel="3001" data-product-card aria-hidden="false">
       <div class="container product-grid">
         <div class="gallery" data-gallery>
           <div class="gallery-main">
-            <span class="gallery-badge" data-i18n="badge">Best-seller</span>
+            <span class="gallery-badge" data-i18n="badgeRecommendedStock">Recommandé • En stock</span>
             <img
               class="gallery-image"
               data-gallery-main
@@ -416,7 +417,7 @@
               <span class="stars">⭐⭐⭐⭐⭐</span>
               <span><strong>4.9/5</strong> · <span data-i18n="reviews">basé sur 48 avis</span></span>
             </div>
-            <div class="stock" data-i18n="stock">En stock — expédition sous 24h</div>
+            <div class="stock" data-i18n="stock48h">En stock — livraison gratuite en Suisse (48h)</div>
           </div>
 
           <div class="price-block">
@@ -424,7 +425,21 @@
               <div class="price">45.00 <span class="price-currency">CHF</span></div>
               <s class="price-old" aria-label="Ancien prix">59.00 CHF</s>
             </div>
-            <div class="price-note" data-i18n="taxNote">TVA incluse – Livraison Gratuite en Suisse</div>
+            <div class="price-note" data-i18n="taxNote3001">TVA incluse – Livraison gratuite en Suisse (48h)</div>
+            <div class="pickup-option">
+              <div class="pickup-option-title" data-i18n="pickupTitle3001">Option retrait en main propre</div>
+              <div class="price-note" data-i18n="pickupNote3001"><strong>Retrait en main propre à Meyrin (1217)</strong> : <strong>40.00 CHF</strong> (-5.00 CHF)</div>
+              <p class="price-note" data-i18n="pickupSafety3001">Retrait à Meyrin (1217 Genève) sur rendez-vous — l'adresse exacte vous sera communiquée après commande.</p>
+              <a class="whatsapp-pickup"
+                href="https://wa.me/41765761672?text=Bonjour%2C%20je%20souhaite%20retirer%20en%20main%20propre%20%C3%A0%20Meyrin%20(1217%20Gen%C3%A8ve)%20le%20LAUNCH%20Creader%20CR3001.%20Merci%20de%20me%20proposer%20un%20cr%C3%A9neau."
+                target="_blank"
+                rel="noopener noreferrer"
+                data-whatsapp-pickup
+                data-whatsapp-msg="whatsappPickupMsg3001">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                <span data-i18n="whatsappPickup3001">WhatsApp — Prendre rendez-vous (retrait 40.00 CHF)</span>
+              </a>
+            </div>
           </div>
 
           <p data-i18n="productIntro">
@@ -556,9 +571,9 @@
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/cart.js?v=restock3001"></script>
-  <script src="js/i18n.js?v=restock3001"></script>
-  <script src="js/lang-menu.js?v=restock3001"></script>
-  <script src="js/app.js?v=restock3001" defer></script>
+  <script src="js/cart.js?v=catalog-v2"></script>
+  <script src="js/i18n.js?v=catalog-v2"></script>
+  <script src="js/lang-menu.js?v=catalog-v2"></script>
+  <script src="js/app.js?v=catalog-v2" defer></script>
 </body>
 </html>

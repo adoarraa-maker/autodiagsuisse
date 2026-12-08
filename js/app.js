@@ -2,9 +2,9 @@
  * AutoDia Suisse — galeries produit, zoom et ajout panier
  */
 try {
-  if (localStorage.getItem("ads_purged_v6") !== "1") {
+  if (localStorage.getItem("ads_purged_v7") !== "1") {
     localStorage.clear();
-    localStorage.setItem("ads_purged_v6", "1");
+    localStorage.setItem("ads_purged_v7", "1");
   }
 } catch (e) {}
 
@@ -17,10 +17,10 @@ try {
   const UNAVAILABLE_IDS = new Set();
   const PRODUCT_CATALOG = [
     {
-      id: "launch-creader-cr300",
-      name: "Scanner Compact Launch Creader CR300",
+      id: "launch-creader-3001",
+      name: "LAUNCH Creader CR3001 (Édition 2026)",
       price: "45.00",
-      image: "Autodiasuisse1.png",
+      image: "images/OBD.png",
     },
     {
       id: "booster-yp02",
@@ -29,10 +29,10 @@ try {
       image: "images/yp02-1.jpg",
     },
     {
-      id: "launch-creader-3001",
-      name: "LAUNCH Creader CR3001 (Édition 2026)",
-      price: "45.00",
-      image: "images/OBD.png",
+      id: "launch-creader-cr300",
+      name: "Scanner Compact Launch Creader CR300",
+      price: "39.00",
+      image: "Autodiasuisse1.png",
     },
   ];
   let lightboxZoom = 1;
@@ -466,9 +466,9 @@ try {
     });
 
     const hash = (location.hash || "").replace(/^#/, "");
-    if (hash === "launch-cr3001") showProduct("3001");
+    if (hash === "launch-creader-cr300") showProduct("compact");
     else if (hash === "booster-yp02") showProduct("yp02");
-    else showProduct("compact");
+    else showProduct("3001");
   }
 
   function init() {

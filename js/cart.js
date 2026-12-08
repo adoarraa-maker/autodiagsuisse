@@ -5,12 +5,23 @@
   "use strict";
 
   const STORAGE_KEY = "autodiag_cart";
+  const CR3001_ID = "launch-creader-3001";
   const LEGACY_IMAGE_MAP = {
     "images/hoto%26.png": "images/crp123e-v3-1.png",
     "images/hoto&.png": "images/crp123e-v3-1.png",
     "images/hoto1.png": "images/crp123e-v3-1.png",
     "images/HOTO2.png": "images/crp123e-v3-1.png",
     "images/hoto3.png": "images/crp123e-v3-1.png",
+  };
+
+  const CANONICAL_PRICES = {
+    "launch-creader-cr300": 39,
+    "booster-yp02": 54,
+  };
+
+  const CR3001_PRICES = {
+    delivery: 45,
+    pickup: 40,
   };
 
   function normalizeImage(image) {
@@ -20,18 +31,41 @@
     return "images/crp123e-v3-1.png";
   }
 
+  function normalizeFulfillment(id, fulfillment) {
+    if (id !== CR3001_ID) return undefined;
+    return fulfillment === "pickup" ? "pickup" : "delivery";
+  }
+
+  function priceFor(id, fulfillment) {
+    if (id === CR3001_ID) {
+      return CR3001_PRICES[normalizeFulfillment(id, fulfillment)] || CR3001_PRICES.delivery;
+    }
+    if (CANONICAL_PRICES[id] != null) return CANONICAL_PRICES[id];
+    return null;
+  }
+
   function sanitizeItem(item) {
     if (!item || typeof item !== "object") return null;
     const id = String(item.id || "").trim();
     if (!id) return null;
 
-    return {
+    const fulfillment = normalizeFulfillment(id, item.fulfillment);
+    const canonical = priceFor(id, fulfillment);
+    const price =
+      canonical != null
+        ? canonical
+        : Math.max(0, Number(item.price) || 0);
+
+    const next = {
       id,
       name: String(item.name || "Produit").slice(0, 200),
-      price: Math.max(0, Number(item.price) || 0),
+      price,
       image: normalizeImage(item.image),
       qty: Math.min(99, Math.max(1, Number(item.qty) || 1)),
     };
+
+    if (fulfillment) next.fulfillment = fulfillment;
+    return next;
   }
 
   function read() {
@@ -63,6 +97,9 @@
   }
 
   const Cart = {
+    CR3001_ID,
+    CR3001_PRICES,
+
     getItems() {
       return read();
     },
@@ -89,6 +126,7 @@
           price: product.price,
           image: product.image,
           qty: amount,
+          fulfillment: product.fulfillment || (product.id === CR3001_ID ? "delivery" : undefined),
         });
         if (!next) return items;
         items.push(next);
@@ -110,6 +148,17 @@
         item.qty = next;
         write(items);
       }
+      return read();
+    },
+
+    setFulfillment(id, fulfillment) {
+      const items = read();
+      const item = items.find((entry) => entry.id === id);
+      if (!item || id !== CR3001_ID) return items;
+
+      item.fulfillment = normalizeFulfillment(id, fulfillment);
+      item.price = priceFor(id, item.fulfillment);
+      write(items);
       return read();
     },
 

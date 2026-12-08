@@ -3,7 +3,10 @@
  * Les prix sont validés côté serveur (catalogue) — jamais ceux du client.
  *
  * POST /api/create-checkout
- * Body JSON: { items: [{ id, qty }], locale?: "fr"|"de"|"it"|"en" }
+ * Body JSON: {
+ *   items: [{ id, qty, fulfillment?: "delivery"|"pickup" }],
+ *   locale?: "fr"|"de"|"it"|"en"
+ * }
  *
  * L’argent arrive sur le compte Stripe lié à STRIPE_SECRET_KEY.
  * TWINT / Apple Pay / cartes = méthodes activées dans le Dashboard Stripe
@@ -16,7 +19,7 @@ const Stripe = require("stripe");
 const CATALOG = {
   "launch-creader-cr300": {
     name: "Scanner Compact Launch Creader CR300",
-    unitAmount: 4500,
+    unitAmount: 3900,
     currency: "chf",
     imagePath: "/Autodiasuisse1.png",
   },
@@ -29,6 +32,12 @@ const CATALOG = {
   "launch-creader-3001": {
     name: "LAUNCH Creader CR3001 (Édition 2026)",
     unitAmount: 4500,
+    currency: "chf",
+    imagePath: "/images/OBD.png",
+  },
+  "launch-creader-3001-pickup": {
+    name: "LAUNCH Creader CR3001 (Édition 2026) — Retrait Meyrin",
+    unitAmount: 4000,
     currency: "chf",
     imagePath: "/images/OBD.png",
   },
@@ -77,6 +86,15 @@ function parseBody(event) {
   }
 }
 
+function resolveCatalogId(raw) {
+  const id = typeof raw.id === "string" ? raw.id : "";
+  if (id === "launch-creader-3001" && raw.fulfillment === "pickup") {
+    return "launch-creader-3001-pickup";
+  }
+  if (id === "launch-creader-3001-pickup") return id;
+  return id;
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod === "OPTIONS") {
     return { statusCode: 204, headers: corsHeaders(), body: "" };
@@ -101,12 +119,19 @@ exports.handler = async (event) => {
   const siteUrl = getSiteUrl(event);
   const lineItems = [];
   const productIds = [];
+  let pickupOnly = true;
 
   for (const raw of body.items) {
-    const id = typeof raw.id === "string" ? raw.id : "";
-    const product = CATALOG[id];
+    const catalogId = resolveCatalogId(raw || {});
+    const product = CATALOG[catalogId];
     if (!product) {
-      return json(400, { error: `Produit inconnu: ${id || "?"}` });
+      return json(400, {
+        error: `Produit inconnu: ${(raw && raw.id) || "?"}`,
+      });
+    }
+
+    if (catalogId !== "launch-creader-3001-pickup") {
+      pickupOnly = false;
     }
 
     const qty = Math.min(99, Math.max(1, Number(raw.qty) || 1));
@@ -122,7 +147,7 @@ exports.handler = async (event) => {
         },
       },
     });
-    productIds.push(id);
+    productIds.push(catalogId);
   }
 
   if (!lineItems.length) {
@@ -153,11 +178,18 @@ exports.handler = async (event) => {
           shipping_rate_data: {
             type: "fixed_amount",
             fixed_amount: { amount: 0, currency: "chf" },
-            display_name: "Livraison gratuite",
-            delivery_estimate: {
-              minimum: { unit: "business_day", value: 1 },
-              maximum: { unit: "business_day", value: 3 },
-            },
+            display_name: pickupOnly
+              ? "Retrait à Meyrin (1217 Genève) sur rendez-vous"
+              : "Livraison gratuite",
+            delivery_estimate: pickupOnly
+              ? {
+                  minimum: { unit: "business_day", value: 1 },
+                  maximum: { unit: "business_day", value: 3 },
+                }
+              : {
+                  minimum: { unit: "business_day", value: 1 },
+                  maximum: { unit: "business_day", value: 3 },
+                },
           },
         },
       ],
@@ -168,6 +200,7 @@ exports.handler = async (event) => {
       metadata: {
         source: "autodiag-suisse",
         product_ids: productIds.join(",").slice(0, 500),
+        fulfillment: pickupOnly ? "pickup" : "delivery",
       },
     });
 
