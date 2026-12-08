@@ -2,9 +2,9 @@
  * AutoDia Suisse — galeries produit, zoom et ajout panier
  */
 try {
-  if (localStorage.getItem("ads_purged_v7") !== "1") {
+  if (localStorage.getItem("ads_purged_v8") !== "1") {
     localStorage.clear();
-    localStorage.setItem("ads_purged_v7", "1");
+    localStorage.setItem("ads_purged_v8", "1");
   }
 } catch (e) {}
 
@@ -25,7 +25,7 @@ try {
     {
       id: "booster-yp02",
       name: "Booster de Batterie Portable 12V YP02",
-      price: "54.00",
+      price: "49.00",
       image: "images/yp02-1.jpg",
     },
     {

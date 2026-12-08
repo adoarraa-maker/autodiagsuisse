@@ -7,9 +7,9 @@
  * 3) Après paiement → webhook → e-mail avec adresse à ORDER_NOTIFY_EMAIL
  */
 try {
-  if (localStorage.getItem("ads_purged_v7") !== "1") {
+  if (localStorage.getItem("ads_purged_v8") !== "1") {
     localStorage.clear();
-    localStorage.setItem("ads_purged_v7", "1");
+    localStorage.setItem("ads_purged_v8", "1");
   }
 } catch (e) {}
 
@@ -17,9 +17,7 @@ try {
   "use strict";
 
   /** Payment Links Stripe — uniquement pour les produits au tarif fixe unique. */
-  const STRIPE_PAYMENT_LINKS = {
-    "booster-yp02": "https://buy.stripe.com/5kQfZh1Go8cE9N0bkQ2kw04",
-  };
+  const STRIPE_PAYMENT_LINKS = {};
   const UNAVAILABLE_IDS = new Set();
   const PRODUCT_CATALOG = [
     {
@@ -31,7 +29,7 @@ try {
     {
       id: "booster-yp02",
       name: "Booster de Batterie Portable 12V YP02",
-      price: 54,
+      price: 49,
       image: "images/yp02-1.jpg",
     },
     {

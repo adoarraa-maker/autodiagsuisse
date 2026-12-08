@@ -25,7 +25,7 @@ const CATALOG = {
   },
   "booster-yp02": {
     name: "Booster de Batterie Portable 12V YP02",
-    unitAmount: 5400,
+    unitAmount: 4900,
     currency: "chf",
     imagePath: "/images/yp02-1.jpg",
   },

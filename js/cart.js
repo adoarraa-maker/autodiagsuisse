@@ -16,7 +16,7 @@
 
   const CANONICAL_PRICES = {
     "launch-creader-cr300": 39,
-    "booster-yp02": 54,
+    "booster-yp02": 49,
   };
 
   const CR3001_PRICES = {
