@@ -62,9 +62,25 @@ function json(statusCode, payload) {
   };
 }
 
+/** Retire espaces, retours ligne et guillemets collés par erreur dans Netlify. */
+function cleanEnv(value) {
+  return String(value || "")
+    .trim()
+    .replace(/^["']+|["']+$/g, "")
+    .trim();
+}
+
+function getStripeKey() {
+  return cleanEnv(process.env.STRIPE_SECRET_KEY);
+}
+
 function getSiteUrl(event) {
-  if (process.env.SITE_URL) {
-    return process.env.SITE_URL.replace(/\/$/, "");
+  const configured = cleanEnv(process.env.SITE_URL);
+  if (configured) {
+    const withScheme = /^https?:\/\//i.test(configured)
+      ? configured
+      : `https://${configured}`;
+    return withScheme.replace(/\/+$/, "");
   }
   const proto = event.headers["x-forwarded-proto"] || "https";
   const host =
@@ -104,10 +120,21 @@ exports.handler = async (event) => {
     return json(405, { error: "Method Not Allowed" });
   }
 
-  if (!process.env.STRIPE_SECRET_KEY) {
+  const stripeKey = getStripeKey();
+  if (!stripeKey) {
+    console.error("create-checkout: STRIPE_SECRET_KEY manquant");
     return json(500, {
       error: "STRIPE_SECRET_KEY manquant",
       code: "missing_stripe_key",
+    });
+  }
+  if (!/^(sk|rk)_(live|test)_[A-Za-z0-9]+$/.test(stripeKey)) {
+    console.error(
+      "create-checkout: STRIPE_SECRET_KEY au format invalide (attendu sk_live_… ou sk_test_…, sans espace ni guillemets)"
+    );
+    return json(500, {
+      error: "STRIPE_SECRET_KEY au format invalide",
+      code: "invalid_stripe_key_format",
     });
   }
 
@@ -159,7 +186,7 @@ exports.handler = async (event) => {
       ? body.locale
       : "fr";
 
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+  const stripe = new Stripe(stripeKey);
 
   try {
     // shipping_options est OBLIGATOIRE dès que shipping_address_collection est actif
@@ -210,10 +237,26 @@ exports.handler = async (event) => {
 
     return json(200, { url: session.url, sessionId: session.id });
   } catch (err) {
-    console.error("create-checkout error:", err);
+    console.error("create-checkout error:", {
+      type: err.type,
+      code: err.code,
+      statusCode: err.statusCode,
+      message: err.message,
+      param: err.param,
+      siteUrl,
+    });
+
+    if (err.type === "StripeAuthenticationError") {
+      return json(500, {
+        error:
+          "Clé Stripe refusée : vérifiez STRIPE_SECRET_KEY dans les variables d'environnement du serveur",
+        code: "stripe_auth_error",
+      });
+    }
+
     return json(500, {
-      error: err.message || "Impossible de créer la session de paiement",
-      code: err.code || "stripe_error",
+      error: "Impossible de créer la session de paiement",
+      code: err.code || err.type || "stripe_error",
     });
   }
 };

@@ -362,9 +362,10 @@ try {
   }
 
   function handleCheckoutFailure(items, detail) {
+    console.error("create-checkout a échoué:", detail);
     const paymentLink = paymentLinkFor(items);
     if (paymentLink) {
-      console.warn("create-checkout a échoué — fallback Payment Link", detail);
+      console.warn("Fallback Payment Link");
       goToPaymentLink(paymentLink);
       return;
     }

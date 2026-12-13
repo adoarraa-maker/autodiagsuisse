@@ -13,7 +13,7 @@ const Stripe = require("stripe");
 const { extractOrder } = require("./_lib/order");
 const { sendOrderEmails, forwardToSupplierApi } = require("./_lib/email");
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
+const stripe = new Stripe((process.env.STRIPE_SECRET_KEY || "").trim().replace(/^["']+|["']+$/g, ""));
 
 function getRawBody(event) {
   if (!event.body) return "";
